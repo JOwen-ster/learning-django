@@ -17,10 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     # this is how to do root
-    # this include every view that was defined in firstapp
+    # this includes every view that was defined in firstapp views.py and connected in urls.py
+    # remeber to add the app to settings.py under INSTALLED_APPS
     path('', include("firstapp.urls")),
-    # can also do app/ -> localhost/app/hello, localhost/app/greet 
+    # can also do path("app/", ...)" -> localhost/app/hello, localhost/app/greet 
 ]

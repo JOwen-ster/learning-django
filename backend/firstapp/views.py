@@ -4,7 +4,14 @@ from django.views import View
 
 # Create your views here.
 def hello_world(request):
-    return HttpResponse("Hello, world!")
+    return HttpResponse(f"Hello, World!")
+
+# dynamic route
+def hello_name(request, name):
+    return HttpResponse(f"Hello, {name}!")
+
+def landing(request):
+    return render(request, 'greeting/landing.html')
 
 # or
 
