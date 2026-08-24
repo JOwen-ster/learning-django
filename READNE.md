@@ -31,5 +31,6 @@ django manage.py startapp firstapp
 django uses a MVT model
 
 - Models (Database schemas/How data is strucutred and stored)
-- Views (logic/user interactions for the application)
-- Templates (rendering things to user using html and the django template langauge)
+- Views (logic/user interactions for the application and can return rendered pages along with passed in data)
+- Templates (the actual html page using the django template langauge for styling and look)
+- 
