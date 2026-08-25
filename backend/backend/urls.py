@@ -24,5 +24,7 @@ urlpatterns = [
     # this includes every view that was defined in firstapp views.py and connected in urls.py
     # remeber to add the app to settings.py under INSTALLED_APPS
     path('', include("firstapp.urls")),
-    # can also do path("app/", ...)" -> localhost/app/hello, localhost/app/greet 
+    # can also do path("app/", ...)" -> localhost/app/hello, localhost/app/greet
+    
+    path('api/', include('api.urls'))
 ]

@@ -25,7 +25,19 @@ cd backend
 ```
 
 ```shell
-django manage.py startapp firstapp
+python manage.py startapp firstapp
+```
+
+```shell
+python manage.py makemigrations
+```
+
+```shell
+python manage.py migrate
+```
+
+```shell
+python manage.py runserver
 ```
 
 django uses a MVT model
