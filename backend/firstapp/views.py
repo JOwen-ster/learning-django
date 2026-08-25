@@ -20,6 +20,7 @@ class Greeting(View):
     def get(self, request):
         return HttpResponse("Good afternoon!")
 
+# can also use @require_GET instead of check
 def get_test(request):
     if request.method != 'GET':
         return HttpResponseBadRequest('Method must be GET')
