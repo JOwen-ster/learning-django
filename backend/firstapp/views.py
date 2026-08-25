@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseBadRequest
 from django.views import View
 
 # Create your views here.
@@ -7,6 +7,7 @@ def hello_world(request):
     return HttpResponse(f"Hello, World!")
 
 # dynamic route
+# param name must be the same as the url route
 def hello_name(request, name):
     return HttpResponse(f"Hello, {name}!")
 
@@ -18,3 +19,8 @@ def landing(request):
 class Greeting(View):
     def get(self, request):
         return HttpResponse("Good afternoon!")
+
+def get_test(request):
+    if request.method != 'GET':
+        return HttpResponseBadRequest('Method must be GET')
+    return HttpResponse(f'{request.GET.get('key')}')
