@@ -1,6 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.views import View
+from . import forms
+
 
 # Create your views here.
 def hello_world(request):
@@ -25,3 +27,16 @@ def get_test(request):
     if request.method != 'GET':
         return HttpResponseBadRequest('Method must be GET')
     return HttpResponse(f'{request.GET.get('key')}')
+
+def add_user(request):
+    if request.method == 'POST':
+        # ['first_name', 'last_name', 'guest_count', 'comments']
+        form = forms.UserForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    elif request.method == 'GET':
+        form = forms.UserForm()
+
+    return render(request, 'add.html', {"form": form})
